@@ -1,0 +1,756 @@
+[
+{
+"n": "Xerosis (dry skin)",
+"s": "dermatology",
+"u": "self-care",
+"kw": [
+"dry skin",
+"flaky",
+"dry",
+"rough skin",
+"tight skin",
+"itchy skin"
+],
+"g": "Skin that has lost moisture, often from weather or frequent washing.",
+"r": 0,
+"t": [
+"Moisturize right after bathing",
+"Use lukewarm water",
+"Choose fragrance-free products"
+]
+},
+{
+"n": "Atopic dermatitis (eczema)",
+"s": "dermatology",
+"u": "routine",
+"kw": [
+"eczema",
+"rash",
+"itch",
+"red patches",
+"dry skin",
+"itchy"
+],
+"g": "A long-lasting skin condition that causes dry, itchy, red patches.",
+"r": 0,
+"t": [
+"Moisturize daily",
+"Avoid known triggers",
+"Keep nails short"
+]
+},
+{
+"n": "Contact dermatitis",
+"s": "dermatology",
+"u": "routine",
+"kw": [
+"rash",
+"itch",
+"new soap",
+"redness",
+"new detergent",
+"itchy"
+],
+"g": "A skin reaction to something that touched the skin.",
+"r": 0,
+"t": [
+"Stop using new products",
+"Rinse the area gently",
+"Use a cool compress"
+]
+},
+{
+"n": "Tension-type headache",
+"s": "neurology",
+"u": "self-care",
+"kw": [
+"headache",
+"tight band",
+"stress",
+"pressure in head",
+"head hurts"
+],
+"g": "A common headache that feels like a tight band around the head.",
+"r": 0,
+"t": [
+"Rest in a quiet room",
+"Drink water",
+"Try gentle neck stretches"
+]
+},
+{
+"n": "Migraine",
+"s": "neurology",
+"u": "soon",
+"kw": [
+"headache",
+"throbbing",
+"light sensitivity",
+"nausea",
+"aura",
+"migraine"
+],
+"g": "A strong headache often with nausea or sensitivity to light.",
+"r": 0,
+"t": [
+"Rest in a dark, quiet room",
+"Drink water",
+"Note what may have triggered it"
+]
+},
+{
+"n": "Sinusitis",
+"s": "ent",
+"u": "soon",
+"kw": [
+"sinus",
+"facial pressure",
+"congestion",
+"stuffy",
+"headache",
+"blocked nose"
+],
+"g": "Swelling of the sinuses that causes pressure and a stuffy nose.",
+"r": 0,
+"t": [
+"Use warm steam",
+"Rinse nose with saline",
+"Drink fluids"
+]
+},
+{
+"n": "Kidney stone (nephrolithiasis)",
+"s": "urology",
+"u": "urgent",
+"kw": [
+"side pain",
+"flank",
+"blood in urine",
+"groin",
+"back pain",
+"abdomen",
+"side",
+"abdominal pain"
+],
+"g": "A hard deposit in the kidney that can cause sharp pain in the side or back.",
+"r": 0,
+"t": [
+"Drink plenty of water",
+"Keep track of the pain",
+"Do not wait if you get a fever"
+]
+},
+{
+"n": "Abdominal wall strain",
+"s": "orthopedics",
+"u": "self-care",
+"kw": [
+"abdomen",
+"side",
+"twisting",
+"muscle",
+"strain",
+"abdominal pain",
+"after lifting"
+],
+"g": "A pulled muscle in the belly wall, often worse when you twist or bend.",
+"r": 0,
+"t": [
+"Rest the area",
+"Use a warm pack",
+"Avoid heavy lifting"
+]
+},
+{
+"n": "Appendicitis",
+"s": "urgent-care",
+"u": "urgent",
+"kw": [
+"lower right",
+"belly button",
+"fever",
+"nausea",
+"abdomen",
+"side",
+"abdominal pain",
+"right side"
+],
+"g": "Swelling of the appendix, which usually needs prompt care.",
+"r": 0,
+"t": [
+"Do not eat or drink much until seen",
+"Avoid pain medicine until checked",
+"Get seen today"
+]
+},
+{
+"n": "Diverticulitis",
+"s": "gastroenterology",
+"u": "urgent",
+"kw": [
+"lower left",
+"abdomen",
+"fever",
+"constipation",
+"abdominal pain",
+"left side"
+],
+"g": "Small pouches in the bowel wall that become inflamed.",
+"r": 0,
+"t": [
+"Rest",
+"Sip clear fluids",
+"Get checked soon"
+]
+},
+{
+"n": "Acid reflux (GERD)",
+"s": "gastroenterology",
+"u": "routine",
+"kw": [
+"heartburn",
+"acid",
+"burning chest",
+"after meals",
+"regurgitation",
+"sour taste"
+],
+"g": "Stomach acid moving up into the food pipe.",
+"r": 0,
+"t": [
+"Eat smaller meals",
+"Avoid lying down after eating",
+"Limit spicy or fatty food"
+]
+},
+{
+"n": "Gastroenteritis",
+"s": "gastroenterology",
+"u": "self-care",
+"kw": [
+"vomiting",
+"diarrhea",
+"nausea",
+"stomach bug",
+"stomach"
+],
+"g": "An infection of the stomach and gut, often called a stomach bug.",
+"r": 0,
+"t": [
+"Sip fluids often",
+"Eat bland foods",
+"Rest"
+]
+},
+{
+"n": "Irritable bowel syndrome",
+"s": "gastroenterology",
+"u": "routine",
+"kw": [
+"bloating",
+"cramps",
+"abdomen",
+"diarrhea",
+"constipation",
+"gas"
+],
+"g": "A common gut condition causing cramps and bloating.",
+"r": 0,
+"t": [
+"Keep a food diary",
+"Eat regular meals",
+"Try gentle exercise"
+]
+},
+{
+"n": "Pharyngitis (sore throat)",
+"s": "ent",
+"u": "soon",
+"kw": [
+"sore throat",
+"swallow",
+"throat",
+"scratchy throat"
+],
+"g": "Irritation of the throat, usually from a virus.",
+"r": 0,
+"t": [
+"Sip warm fluids",
+"Gargle with salt water",
+"Rest your voice"
+]
+},
+{
+"n": "Common cold",
+"s": "primary-care",
+"u": "self-care",
+"kw": [
+"cold",
+"runny nose",
+"cough",
+"sneeze",
+"congestion",
+"stuffy"
+],
+"g": "A mild viral infection of the nose and throat.",
+"r": 0,
+"t": [
+"Rest",
+"Drink fluids",
+"Use a humidifier"
+]
+},
+{
+"n": "Influenza (flu)",
+"s": "primary-care",
+"u": "soon",
+"kw": [
+"fever",
+"body aches",
+"chills",
+"cough",
+"fatigue",
+"flu"
+],
+"g": "A viral infection that causes fever, aches and tiredness.",
+"r": 0,
+"t": [
+"Rest",
+"Drink fluids",
+"Stay home to avoid spreading it"
+]
+},
+{
+"n": "Costochondritis",
+"s": "primary-care",
+"u": "soon",
+"kw": [
+"chest wall",
+"rib",
+"tender chest",
+"chest pain",
+"sore chest"
+],
+"g": "Swelling where the ribs meet the breastbone, causing chest tenderness.",
+"r": 0,
+"t": [
+"Rest",
+"Use a warm pack",
+"Avoid strenuous activity"
+]
+},
+{
+"n": "Angina or heart attack",
+"s": "cardiology",
+"u": "emergency",
+"kw": [
+"chest pain",
+"pressure",
+"arm pain",
+"jaw",
+"shortness of breath",
+"sweating",
+"chest tightness"
+],
+"g": "Reduced blood flow to the heart, which can be an emergency.",
+"r": 0,
+"t": [
+"Call 911 now",
+"Sit down and stay calm",
+"Do not drive yourself"
+]
+},
+{
+"n": "Asthma",
+"s": "pulmonology",
+"u": "soon",
+"kw": [
+"wheeze",
+"shortness of breath",
+"cough",
+"tight chest",
+"wheezing"
+],
+"g": "Narrowed airways that make breathing harder.",
+"r": 0,
+"t": [
+"Sit upright",
+"Breathe slowly",
+"Use your prescribed inhaler if you have one"
+]
+},
+{
+"n": "Anxiety disorder",
+"s": "psychiatry",
+"u": "routine",
+"kw": [
+"anxious",
+"panic",
+"racing heart",
+"worry",
+"restless",
+"can't sleep",
+"anxiety"
+],
+"g": "Ongoing worry or fear that affects daily life.",
+"r": 0,
+"t": [
+"Try slow breathing",
+"Limit caffeine",
+"Talk to someone you trust"
+]
+},
+{
+"n": "Depression",
+"s": "psychiatry",
+"u": "soon",
+"kw": [
+"sad",
+"hopeless",
+"no energy",
+"low mood",
+"depressed",
+"empty"
+],
+"g": "Low mood that lasts and affects sleep, energy and interest.",
+"r": 0,
+"t": [
+"Reach out to someone you trust",
+"Keep a simple routine",
+"Get some daylight"
+]
+},
+{
+"n": "Lumbar strain",
+"s": "orthopedics",
+"u": "self-care",
+"kw": [
+"back pain",
+"lower back",
+"lifting",
+"stiff back",
+"back hurts"
+],
+"g": "A pulled muscle in the lower back.",
+"r": 0,
+"t": [
+"Keep gently moving",
+"Use a warm pack",
+"Avoid heavy lifting"
+]
+},
+{
+"n": "Osteoarthritis",
+"s": "orthopedics",
+"u": "routine",
+"kw": [
+"joint pain",
+"knee",
+"stiff",
+"swelling",
+"stiffness",
+"joints"
+],
+"g": "Wear on the joints that causes pain and stiffness.",
+"r": 0,
+"t": [
+"Gentle low-impact exercise",
+"Use a warm pack",
+"Keep a healthy weight"
+]
+},
+{
+"n": "Urinary tract infection",
+"s": "urgent-care",
+"u": "soon",
+"kw": [
+"burning urination",
+"frequent urination",
+"urgency",
+"pelvic pain",
+"urine",
+"pee",
+"burning when"
+],
+"g": "An infection of the bladder or urinary tract.",
+"r": 0,
+"t": [
+"Drink water",
+"Avoid caffeine and alcohol",
+"Get tested soon"
+]
+},
+{
+"n": "Allergic rhinitis (hay fever)",
+"s": "allergy",
+"u": "routine",
+"kw": [
+"sneeze",
+"itchy eyes",
+"runny nose",
+"seasonal",
+"pollen",
+"allergies"
+],
+"g": "An allergy to things like pollen that causes sneezing and itchy eyes.",
+"r": 0,
+"t": [
+"Keep windows closed",
+"Rinse nose with saline",
+"Shower after being outside"
+]
+},
+{
+"n": "Conjunctivitis (pink eye)",
+"s": "ophthalmology",
+"u": "soon",
+"kw": [
+"red eye",
+"eye discharge",
+"itchy eye",
+"gritty",
+"pink eye",
+"eye"
+],
+"g": "Swelling of the clear layer over the eye.",
+"r": 0,
+"t": [
+"Wash hands often",
+"Do not rub your eyes",
+"Use a clean cool cloth"
+]
+},
+{
+"n": "Iron-deficiency anemia",
+"s": "primary-care",
+"u": "routine",
+"kw": [
+"fatigue",
+"pale",
+"dizzy",
+"tired",
+"weak",
+"tired all the time"
+],
+"g": "Low iron, which can cause tiredness and paleness.",
+"r": 0,
+"t": [
+"Eat iron-rich foods",
+"Rest",
+"Get a blood test"
+]
+},
+{
+"n": "Hypothyroidism",
+"s": "endocrinology",
+"u": "routine",
+"kw": [
+"fatigue",
+"cold intolerance",
+"weight gain",
+"dry skin",
+"constipation",
+"hair loss"
+],
+"g": "A slow thyroid that can cause tiredness, dry skin and weight gain.",
+"r": 0,
+"t": [
+"Note your symptoms",
+"Get a thyroid blood test",
+"Keep a regular sleep routine"
+]
+},
+{
+"n": "Celiac disease",
+"s": "gastroenterology",
+"u": "routine",
+"kw": [
+"bloating",
+"diarrhea",
+"abdomen",
+"fatigue",
+"rash",
+"gluten"
+],
+"g": "A reaction to gluten that harms the gut lining.",
+"r": 1,
+"t": [
+"Do not cut out gluten before testing",
+"Keep a food diary",
+"Ask about a blood test"
+]
+},
+{
+"n": "Familial Mediterranean fever",
+"s": "primary-care",
+"u": "soon",
+"kw": [
+"abdomen",
+"fever",
+"recurrent",
+"joint",
+"repeated attacks"
+],
+"g": "An inherited condition with repeated fevers and belly pain.",
+"r": 1,
+"t": [
+"Note when attacks happen",
+"Share family history",
+"Ask about genetic testing"
+]
+},
+{
+"n": "Ovarian torsion",
+"s": "ob-gyn",
+"u": "emergency",
+"kw": [
+"pelvic pain",
+"sudden",
+"nausea",
+"side",
+"abdomen",
+"twisting pain"
+],
+"g": "A twisted ovary that needs urgent care.",
+"r": 1,
+"t": [
+"Go to the emergency room",
+"Do not eat or drink",
+"Have someone go with you"
+]
+},
+{
+"n": "Ureteropelvic junction obstruction",
+"s": "urology",
+"u": "soon",
+"kw": [
+"side pain",
+"flank",
+"intermittent",
+"abdomen",
+"side"
+],
+"g": "A narrowing where the kidney meets the ureter, causing side pain that comes and goes.",
+"r": 1,
+"t": [
+"Note when pain comes",
+"Drink fluids",
+"Ask about a kidney ultrasound"
+]
+},
+{
+"n": "Mesenteric lymphadenitis",
+"s": "gastroenterology",
+"u": "soon",
+"kw": [
+"abdomen",
+"fever",
+"right side",
+"side",
+"abdominal pain"
+],
+"g": "Swollen glands in the belly that can feel like appendicitis.",
+"r": 1,
+"t": [
+"Rest",
+"Drink fluids",
+"Get checked to rule out appendicitis"
+]
+},
+{
+"n": "Pernicious anemia",
+"s": "primary-care",
+"u": "routine",
+"kw": [
+"fatigue",
+"numbness",
+"tingling",
+"pale",
+"tired"
+],
+"g": "Low vitamin B12 from poor absorption, which can cause tiredness and tingling.",
+"r": 1,
+"t": [
+"Note any tingling",
+"Ask about a B12 blood test",
+"Rest"
+]
+},
+{
+"n": "Sjogren syndrome",
+"s": "primary-care",
+"u": "routine",
+"kw": [
+"dry eyes",
+"dry mouth",
+"dry skin",
+"joint pain",
+"dry"
+],
+"g": "An immune condition that dries the eyes, mouth and skin.",
+"r": 1,
+"t": [
+"Use artificial tears",
+"Sip water often",
+"Ask about blood tests"
+]
+},
+{
+"n": "Ichthyosis vulgaris",
+"s": "dermatology",
+"u": "routine",
+"kw": [
+"dry skin",
+"scales",
+"flaky",
+"dry",
+"scaly"
+],
+"g": "An inherited condition that causes dry, scaly skin.",
+"r": 1,
+"t": [
+"Moisturize often",
+"Use lotions with urea or lactic acid",
+"See a skin specialist"
+]
+},
+{
+"n": "Cluster headache",
+"s": "neurology",
+"u": "soon",
+"kw": [
+"headache",
+"one eye",
+"severe",
+"behind eye",
+"eye pain"
+],
+"g": "Very severe headaches around one eye that come in groups.",
+"r": 1,
+"t": [
+"Note the timing",
+"Avoid alcohol",
+"See a neurologist"
+]
+},
+{
+"n": "Giant cell arteritis",
+"s": "neurology",
+"u": "urgent",
+"kw": [
+"headache",
+"jaw pain",
+"vision",
+"scalp tender",
+"scalp",
+"blurry vision"
+],
+"g": "Swelling of blood vessels in the head that can threaten vision.",
+"r": 1,
+"t": [
+"Get seen today",
+"Do not ignore vision changes",
+"Note jaw pain when chewing"
+]
+}
+]

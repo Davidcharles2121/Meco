@@ -1,0 +1,20 @@
+[
+{"id":"d01","name":"Elena Marsh, MD","specialty":"primary-care","title":"Family Medicine","practice":"Brookfield Family Health","address":"214 Linden Ave","rating":4.9,"reviews":312},
+{"id":"d02","name":"Omar Haddad, DO","specialty":"primary-care","title":"Internal Medicine","practice":"Summit Primary Care","address":"56 Oak St","rating":4.8,"reviews":205},
+{"id":"d03","name":"Priya Raman, MD","specialty":"dermatology","title":"Dermatologist","practice":"Clearwater Dermatology","address":"88 Harbor St, Suite 3","rating":4.9,"reviews":427},
+{"id":"d04","name":"Chloe Bennett, MD","specialty":"dermatology","title":"Dermatologist","practice":"Skin & Laser Group","address":"12 Bridge Rd","rating":4.7,"reviews":188},
+{"id":"d05","name":"Marcus Delgado, MD","specialty":"cardiology","title":"Cardiologist","practice":"Heartline Cardiology","address":"1200 Summit Blvd","rating":4.8,"reviews":264},
+{"id":"d06","name":"Hannah Okafor, MD","specialty":"gastroenterology","title":"Gastroenterologist","practice":"Riverside Digestive Care","address":"47 Mill Rd","rating":4.9,"reviews":173},
+{"id":"d07","name":"Samuel Lindqvist, MD","specialty":"neurology","title":"Neurologist","practice":"Northgate Neurology","address":"302 Cedar Ct","rating":4.8,"reviews":141},
+{"id":"d08","name":"Jordan Whitfield, MD","specialty":"orthopedics","title":"Orthopedic Surgeon","practice":"Keystone Orthopedics","address":"915 Park Pl","rating":4.7,"reviews":226},
+{"id":"d09","name":"Mei-Lin Chao, MD","specialty":"ent","title":"Otolaryngologist (ENT)","practice":"Bayview Ear, Nose & Throat","address":"61 Wharf Ln","rating":4.8,"reviews":119},
+{"id":"d10","name":"Thomas Ibarra, MD","specialty":"psychiatry","title":"Psychiatrist","practice":"Lakeside Behavioral Health","address":"18 Willow Way","rating":4.9,"reviews":156},
+{"id":"d11","name":"Aisha Bello, MD","specialty":"ob-gyn","title":"Obstetrician-Gynecologist","practice":"Rosewood Women's Health","address":"330 Maple Dr","rating":4.9,"reviews":298},
+{"id":"d12","name":"Sofia Marquez, MD","specialty":"ophthalmology","title":"Ophthalmologist","practice":"Brightview Eye Institute","address":"27 Crescent Rd","rating":4.8,"reviews":167},
+{"id":"d13","name":"Daniel Kim, MD","specialty":"allergy","title":"Allergist & Immunologist","practice":"Evergreen Allergy & Asthma","address":"405 Spruce Ave","rating":4.7,"reviews":102},
+{"id":"d14","name":"Laura Pierce, DO","specialty":"urgent-care","title":"Urgent Care Physician","practice":"QuickCare Urgent Care","address":"9 Main St","rating":4.6,"reviews":512},
+{"id":"d15","name":"Victor Adeyemi, MD","specialty":"urgent-care","title":"Urgent Care Physician","practice":"Metro Walk-In Clinic","address":"140 Station Rd","rating":4.5,"reviews":389},
+{"id":"d16","name":"Nadia Petrova, MD","specialty":"urology","title":"Urologist","practice":"Pinecrest Urology","address":"142 Birch St","rating":4.8,"reviews":131},
+{"id":"d17","name":"Grace Oduya, MD","specialty":"pulmonology","title":"Pulmonologist","practice":"Clearbreath Lung Center","address":"500 Elm St, Floor 2","rating":4.8,"reviews":144},
+{"id":"d18","name":"Rachel Bergman, MD","specialty":"endocrinology","title":"Endocrinologist","practice":"Meridian Endocrine","address":"73 Grove Ave","rating":4.8,"reviews":97}
+]

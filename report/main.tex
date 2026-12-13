@@ -1,0 +1,240 @@
+﻿\documentclass[conference]{IEEEtran}
+\usepackage{cite,amsmath,booktabs,graphicx,tikz,url,textcomp,xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{listings}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\lstset{basicstyle=\ttfamily\tiny,breaklines=true,columns=fullflexible,frame=single,xleftmargin=0pt,aboveskip=3pt,belowskip=3pt}
+
+% ---- EDIT THESE THREE LINES BEFORE SUBMISSION ----
+\newcommand{\appurl}{Local deployment}
+\newcommand{\repourl}{Included with submission}
+\newcommand{\authorinfo}{David Charles\\ Department of Computer Science, Kean University\\ chadavid@kean.edu}
+% ---------------------------------------------------
+
+\input{generated/metrics.tex}
+\input{generated/tests.tex}
+\IfFileExists{generated/live.tex}{\input{generated/live.tex}\newcommand{\havelive}{}}{}
+
+\begin{document}
+\title{MECO: A Multi-Agent Feedback-Loop Architecture for Safe, Inspectable Symptom Assessment and Care Navigation}
+\author{\IEEEauthorblockN{\authorinfo}}
+\maketitle
+
+\begin{abstract}
+Single-prompt health chatbots are brittle: one malformed, verbose, or under-triaged model reply reaches the patient unchanged, and one API fault ends the session. This paper presents MECO, a web application in which nine cooperating LLM agent roles---Intake, Triage, Assessor (also Reviser and Second Opinion), Self-Care, Follow-up, Safety Critic, Doctor Ranking, and Explainer---work with deterministic tools for red-flag screening, knowledge-base retrieval, rule-based verification, doctor search, availability lookup, and booking. A coordinator runs a feedback/revision loop with explicit stopping rules (approval, revision cap, LLM-call budget, deadline, emergency fast path) and recovery rules (retry with backoff, circuit breaker, JSON re-ask, deterministic fallback, tool fallback). Every request returns a trace of handoffs, tool calls, critiques and revisions, and is written to a sanitized log. We implement the backend as a zero-dependency Node.js service using the Gemini API and evaluate it against the midterm single-call system in four fault-injection conditions with \evalRepeats\ repeats of \evalCases\ cases. In every condition the composite error rate falls by at least $5\times$ (a resolution-limited lower bound), and under combined faults specialty-accuracy error falls by \spaFactor$\times$. These results come from a simulated LLM and verify architectural robustness, not clinical accuracy; limitations are discussed.
+\end{abstract}
+\begin{IEEEkeywords}
+Agentic AI, multi-agent systems, feedback loop, fault tolerance, symptom assessment, deterministic verification.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Symptom-assessment tools are used by people who are worried and often unwell, which makes unreliable behavior costly. Large language models (LLMs) can explain symptoms in plain language, but a prompt-only chatbot offers little protection against four recurring failures: malformed or over-long output, under-triage of dangerous symptoms, conditions that are not grounded in any source, and loss of service when the model API fails. These failures are well known for symptom checkers in general~\cite{semigran2015}, and they are amplified when a single model call is the only safeguard.
+
+\textbf{Midterm system.} Our midterm prototype, MECO v1, was a single-agent web app: the browser sent the patient's text to one Gemini-style call that returned a JSON assessment, which the page rendered unchanged. It had no input validation beyond an empty check, no retry, no verification, and no record of how an answer was produced.
+
+\textbf{Problem statement.} We need a system whose output shape, safety behavior, and failure handling do not depend on every model call succeeding, and whose decisions can be inspected after the fact.
+
+\textbf{Research questions.} (RQ1) Does a verifier-gated revision loop improve structural compliance and grounding over a single call when the model misbehaves? (RQ2) Do a deterministic safety floor and explicit recovery rules preserve safe escalation and task completion under API and tool failures? (RQ3) What do these safeguards cost in LLM calls and latency?
+
+\textbf{Contributions.} (1) A multi-agent architecture with a coordinator, nine LLM agent roles and a tool agent in a feedback/revision loop in which each revision is routed to the agent that owns the problem (Section~\ref{sec:method}); (2) explicit stopping and recovery rules, each covered by an automated test; (3) a deterministic verifier and safety floor that gate every answer; (4) a per-request trace and sanitized log that expose handoffs, tool calls, outputs and revisions to the user and to reviewers; and (5) a reproducible fault-injection evaluation against the midterm baseline, with a harness that repeats the study on the live Gemini API.
+
+\textbf{Artifacts.} The complete source code, setup instructions, dependencies, evaluation harness, execution logs, and LaTeX report are included with this project submission. The application can be run locally.
+
+\textbf{Organization.} Section~\ref{sec:related} reviews related work, Section~\ref{sec:method} describes the system, Section~\ref{sec:test} reports deployment and testing, Section~\ref{sec:eval} reports the evaluation and midterm comparison, Section~\ref{sec:case} walks through example runs, and Sections~\ref{sec:disc}--\ref{sec:concl} discuss limitations and conclude.
+
+\section{Related Work}\label{sec:related}
+Agentic LLM systems combine reasoning with actions and feedback. ReAct interleaves reasoning traces with tool actions~\cite{yao2023}; Reflexion stores verbal feedback from failed attempts to improve later ones~\cite{shinn2023}; Self-Refine lets one model critique and revise its own output~\cite{madaan2023}; AutoGen provides a framework for conversations among customizable agents~\cite{wu2023}. CHAINS, the paper we use as our structural model, emphasizes accountable multi-agent runs: typed artifacts, a run manifest, per-step telemetry, and a non-generative verifier that emits a structured issue list~\cite{chains2026}. In the health domain, audits of symptom checkers have found that diagnostic and triage advice is often incorrect or inconsistent~\cite{semigran2015}. Table~\ref{tab:related} positions MECO.
+
+\begin{table}[t]\centering\caption{Related work comparison.}\label{tab:related}\small
+\begin{tabular}{p{0.9cm}p{2.9cm}p{3.7cm}}\toprule Ref. & Focus & Difference from MECO\\\midrule
+\cite{yao2023} & Reasoning interleaved with tool actions in one agent & MECO separates roles and adds a verifier-gated loop\\
+\cite{shinn2023} & Reflection across trials using stored feedback & MECO revises within one request using rule-based and LLM critiques\\
+\cite{madaan2023} & Self-feedback and iterative refinement & MECO adds deterministic checks and a hard stop\\
+\cite{wu2023} & Multi-agent conversation framework & MECO fixes a small topology with explicit stop/recovery rules\\
+\cite{chains2026} & Accountable research runs with a manifest and verifier & MECO applies the verifier-and-ledger idea to a patient-facing triage loop\\\bottomrule
+\end{tabular}\end{table}
+
+\section{Methodology}\label{sec:method}
+\subsection{Request Lifecycle and Governance}
+A request is the unit of execution. The HTTP layer validates input and rate-limits clients; the coordinator then runs a fixed sequence: red-flag scan, intake, knowledge retrieval, triage, three specialist agents in parallel (assessor, self-care, follow-up), a verifier and critic loop, deterministic repair if needed, doctor matching, and doctor ranking. Figure~\ref{fig:arch} shows the architecture. The loop is governed by the rules in Table~\ref{tab:rules}. Unlike an unbounded self-refinement loop, every exit is named, logged in the trace, and tested.
+
+\begin{figure*}[t]\centering
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[box/.style={draw,rounded corners,align=center,font=\scriptsize,inner sep=3pt,minimum height=8mm,minimum width=18mm},
+llm/.style={box,fill=blue!12},tool/.style={box,fill=yellow!30},det/.style={box,fill=green!15},>=Stealth]
+\node[box] (ui) at (0,0) {Web UI\\chat, doctors,\\trace panel};
+\node[box] (api) at (2.9,0) {HTTP API\\validate, rate limit,\\size cap};
+\node[box] (co) at (6,0) {Coordinator\\stop and recovery\\rules};
+\node[tool] (sf) at (9.3,1.7) {SafetyTool\\red-flag floor};
+\node[llm] (in) at (9.3,0) {IntakeAgent};
+\node[tool] (kb) at (9.3,-1.7) {KnowledgeTool\\KB candidates};
+\node[llm] (tr) at (12.4,0) {TriageAgent};
+\node[llm] (as) at (15.6,1.7) {Assessor /\\Reviser /\\Second Opinion};
+\node[llm] (sc) at (15.6,0) {SelfCareAgent};
+\node[llm] (fu) at (15.6,-1.7) {FollowUpAgent};
+\node[det] (ve) at (19,0.85) {VerifierTool\\(deterministic)};
+\node[llm] (cr) at (19,-0.85) {SafetyCritic};
+\node[tool] (ma) at (12.4,-3.6) {MatcherAgent\\search, slots, book};
+\node[llm] (rk) at (15.6,-3.6) {DoctorRankAgent};
+\node[llm] (ex) at (9.3,-3.6) {ExplainerAgent\\(on demand)};
+\node[box,dashed] (lg) at (6,-3.6) {Trace ledger +\\sanitized JSONL log};
+\draw[->] (ui)--(api); \draw[->] (api)--(co);
+\draw[->] (co)--(sf); \draw[->] (co)--(in); \draw[->] (co)--(kb);
+\draw[->] (sf)--(tr); \draw[->] (in)--(tr); \draw[->] (kb)--(tr);
+\draw[->] (tr)--(as); \draw[->] (tr)--(sc); \draw[->] (tr)--(fu);
+\draw[->] (as)--(ve); \draw[->] (sc)--(ve); \draw[->] (fu)--(ve);
+\draw[->] (ve) to[bend right=25] node[above,font=\tiny]{issues to owner} (as);
+\draw[->] (ve)--(cr); \draw[->] (cr) to[bend left=30] node[right,font=\tiny]{changes} (as);
+\draw[->] (co) to[bend right=15] (ma); \draw[->] (ma)--(rk);
+\draw[->,dashed] (co)--(lg); \draw[->,dashed] (co) to[bend right=10] (ex);
+\end{tikzpicture}}
+\caption{MECO architecture. Blue: LLM agents. Yellow: tools. Green: deterministic verifier. The verifier and critic returning issues to the owning agent form the feedback/revision loop.}\label{fig:arch}
+\end{figure*}
+
+\begin{table}[t]\centering\caption{Stopping and recovery rules (all tested).}\label{tab:rules}\scriptsize
+\begin{tabular}{p{0.6cm}p{6.7cm}}\toprule ID & Rule\\\midrule
+S1 & \texttt{approved}: verifier passes and the Safety Critic approves.\\
+S2 & \texttt{max\_rounds}: at most 3 revisions (1 for emergencies); then deterministic repair.\\
+S3 & \texttt{llm\_budget}: at most 14 LLM calls per request.\\
+S4 & \texttt{deadline}: 20 s wall-clock limit per request.\\
+S5 & \texttt{emergency\_fast\_path}: if the safety floor is emergency, skip the critic once the verifier passes.\\
+S6 & \texttt{not\_medical}: the Intake agent finds no health content; no assessment is produced.\\
+R1 & Retry LLM calls twice with exponential backoff; per-call timeout.\\
+R2 & Circuit breaker opens after 3 consecutive failed calls and skips the LLM for a cool-down.\\
+R3 & Malformed JSON: re-ask once, then fall back.\\
+R4 & Agent failure: every LLM agent has a deterministic fallback (keyword intake, rule-based urgency, knowledge-base tips and question, rating-order doctors, knowledge-base explanation); the Critic is skipped but the verifier remains; a failed Assessor triggers a full knowledge-base assessment.\\
+R5 & Tool failure: retry once, then fall back to primary care, then to an empty list, flagged as degraded.\\
+R6 & Any answer that still fails verification is repaired deterministically (clip, clamp urgency, restore grounded conditions).\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Agents and Tools}
+Table~\ref{tab:agents} lists the roles. Patient text is placed inside delimiters and the agents are told to treat it as data, which reduces (but does not remove) prompt-injection risk; inputs that match injection patterns are rejected before any LLM call.
+
+\begin{table}[t]\centering\caption{Agents and tools.}\label{tab:agents}\scriptsize
+\begin{tabular}{p{1.5cm}p{0.7cm}p{4.9cm}}\toprule Component & Type & Function and output\\\midrule
+IntakeAgent & LLM & Extracts symptoms, duration, severity; flags non-medical input.\\
+TriageAgent & LLM & Decides urgency; the rule-based floor can raise it but never lower it.\\
+Assessor & LLM & Writes the calm reply, 3--4 grounded conditions and a specialty.\\
+Reviser & LLM & Any agent re-run with the issues found and its previous output.\\
+Second Opinion & LLM & Assessor over less common conditions, excluding those shown.\\
+SelfCareAgent & LLM & At most 3 short, safe tips; no doses.\\
+FollowUpAgent & LLM & One short question that sharpens the assessment.\\
+SafetyCritic & LLM & Judges tone, overconfidence, missed danger; approve or issues.\\
+DoctorRankAgent & LLM & Orders matched doctors and says why; ids are checked against the tool output.\\
+ExplainerAgent & LLM & On demand: explains a pressed condition and what to ask a doctor.\\
+SafetyTool & Tool & 12 regex rules give an urgency floor and flag list.\\
+KnowledgeTool & Tool & Scores 38 knowledge-base conditions (6 rare) against the text.\\
+VerifierTool & Tool & Deterministic checks (Section~\ref{sec:ver}).\\
+MatcherAgent & Tool & Searches doctors and reads availability; a booking endpoint writes a slot.\\
+\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Deterministic Verification and Safety Floor}\label{sec:ver}
+Following the CHAINS principle that quality control should not rest on another LLM alone~\cite{chains2026}, the verifier performs non-generative checks and returns a structured issue list that drives revision. Checks: JSON schema; reply of at most 35 words; 3--4 conditions with short glosses; at most 3 tips; a follow-up question under 20 words; no medicine doses; no certainty language; urgency not below the safety floor; an emergency reply must mention 911; every condition name must exist in the knowledge base (grounding); and the specialty must match the retrieved candidates. The final urgency is the maximum of the model's urgency and the rule-based floor, so a model that under-triages cannot lower it.
+
+\subsection{Implementation and API}
+The backend is a Node.js service without third-party packages. It calls the Gemini \texttt{generateContent} REST endpoint with a JSON response type~\cite{gemini}; the three specialist agents run concurrently to limit latency; a seeded simulated provider with the same interface is used for tests and fault injection. The front end is plain HTML, CSS and JavaScript and shows the assessment, tappable condition explanations, doctor cards with open times, and the agent trace. Table~\ref{tab:api} lists the endpoints. The service includes a Dockerfile and Render deployment blueprint. A GitHub Actions CI workflow is configured to run the automated tests and evaluation harness on pushes and pull requests.
+
+\begin{table}[t]\centering\caption{HTTP endpoints.}\label{tab:api}\scriptsize
+\begin{tabular}{p{2.3cm}p{5.0cm}}\toprule Endpoint & Description\\\midrule
+POST /api/chat & Validates input, runs the agent pipeline, returns assessment, doctors, trace and run metadata.\\
+POST /api/book & Books a slot; 409 on conflict, 400 on invalid name.\\
+GET /api/doctors, /api/slots & Doctor list with open times; slots for one doctor.\\
+POST /api/explain & Runs the Explainer agent for a knowledge-base condition.\\
+GET /api/health, /api/metrics & Provider status; request, rejection, degradation and stop-reason counters.\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Trace Ledger and Sanitized Logging}
+Each request records events of type handoff, tool\_call, tool\_result, llm\_call, critique, revision, recovery and stop, with elapsed milliseconds, and summary metadata (stop reason, revisions, LLM calls, degraded flag). Logs are JSONL. Patient text is never stored: only its length, a 12-character hash and a 60-character excerpt with e-mail addresses, phone numbers, ZIP codes, identifiers and self-introduced names redacted. A test confirms that a message containing an e-mail address, phone number and name leaves none of them in the log.
+
+\section{Deployment and Testing}\label{sec:test}
+The application runs locally; \texttt{/api/health} reports the active LLM provider. Table~\ref{tab:tests} summarizes the automated suite, which ran \testTotal\ tests with \testPass\ passing and \testFail\ failing (raw output in \texttt{results/test-results.txt}).
+
+\begin{table}[t]\centering\caption{Automated test results.}\label{tab:tests}\small
+\tblTests
+\end{table}
+
+\textbf{Normal tasks.} Ordinary symptom reports return a schema-valid assessment, the expected specialty, doctors with open times, and a complete trace; second-opinion requests return rare conditions that were not shown before.
+
+\textbf{Invalid inputs.} Seventeen rejection cases cover null and non-string messages, empty and whitespace-only text, over-length text, symbols-only and emoji-only text, prompt-injection phrases, bad modes, histories, locations and exclusion lists, malformed JSON bodies and oversized bodies. Each returns a structured 4xx error without an LLM call. Non-medical text is redirected after one inexpensive Intake call.
+
+\textbf{API and tool failures.} Tests cover total API outage (retries, then deterministic fallback, user still receives an assessment and doctors), transient faults (recovered by retry), a hung provider (cut off by timeout), malformed model JSON, an open circuit breaker (no new provider attempts), and a failing doctor-search tool (fallback, degraded flag, assessment preserved).
+
+\textbf{Loop termination.} A stubborn model that never fixes its answer stops at \texttt{max\_rounds} after three revisions; a call budget of three stops with \texttt{llm\_budget}; a zero deadline stops with \texttt{deadline}; across 60 simulated-model seeds the loop never exceeded three revisions or fourteen calls and always produced a valid answer; across 30 seeds with an under-triaging model, a chest-pain report always ended at \emph{emergency}.
+
+\textbf{What testing found.} Three defects were found and fixed before the evaluation: a red-flag pattern that missed the word order ``severe pain in my \dots abdomen''; an oversized request that closed the socket instead of returning 413; and a leftover timer from the timeout implementation that kept the process alive and made the suite take 15 s instead of under one second.
+
+\textbf{Limitation of the testing.} Tests run against the simulated provider. They show that the orchestration, validation and recovery logic behave as specified; they do not show how the real model behaves.
+
+\section{Evaluation and Midterm Comparison}\label{sec:eval}
+\subsection{Protocol}
+We compare the midterm system (client-side empty check, one LLM call, no validation or retry) with MECO on the same \evalCases\ cases per repeat: 16 ordinary reports, 10 red-flag reports and 10 invalid inputs. Each configuration is repeated \evalRepeats\ times with paired seeds. Four conditions are used: a reliable model (control), a \emph{sloppy} model that sometimes returns truncated JSON, over-long replies, extra list items, wrong specialties, ungrounded conditions, doses, overconfident wording, or (for red-flag cases) fails to escalate, a \emph{flaky} API that fails 30\% of calls, and both together. Five metrics are in $[0,1]$: Task Completion Rate (TCR), Structural Compliance (SC), Safety Escalation Recall (SER), Grounding Accuracy (GAS) and Invalid-Input Rejection (IIR). As in CHAINS, the composite is a weighted sum,
+\begin{equation}
+\mathrm{Score}=\textstyle\sum_{i=1}^{5} w_i M_i,\quad w_i=\tfrac15 .
+\end{equation}
+Specialty accuracy (SPA) is reported separately because the verifier does not guarantee it.
+
+\subsection{Results}
+Table~\ref{tab:summary} and Fig.~\ref{fig:res} show the outcome; Table~\ref{tab:stress} gives the per-metric results under combined faults. MECO scores 1.00 in all conditions; the midterm system falls from \ctrlBase\ (control) to \stressBase\ (combined faults).
+
+\begin{table}[t]\centering\caption{Composite score by condition. Error = $1-$Score. Values marked $\geq$ are lower bounds because MECO had no errors (resolution $1/(\mathrm{repeats}\times\mathrm{cases})$).}\label{tab:summary}\small
+\tblSummary
+\end{table}
+\begin{table}[t]\centering\caption{Metrics under sloppy model and flaky API.}\label{tab:stress}\small
+\tblstress
+\end{table}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/results.pdf}\caption{Composite score and specialty accuracy by condition.}\label{fig:res}\end{figure}
+
+\textbf{How to read the improvement.} Defined as reduction in composite error rate, MECO improves on the midterm by at least $5\times$ in every condition; under combined faults the factor is \stressFloor\stressFactor$\times$ but is bounded only by our resolution and should not be read as a precise ratio. Defined as a ratio of scores, the largest gain is \stressRatio$\times$ (\stressBase\ to 1.00), so ``fivefold'' holds for error reduction, not for score ratio. Two caveats matter. First, in the control condition the entire gain comes from input validation (IIR 0.20 to 1.00); the model-facing metrics are identical. Second, SC, SER, GAS and IIR are enforced by deterministic code, so a score of 1.00 confirms that the enforcement works rather than measuring model skill. The metric that depends on retrieval and model behavior is SPA: it rises from \spaBase\ to \spaMulti\ under combined faults, a \spaFactor$\times$ reduction in error, and is identical for both systems (\spaCtrl) in the control condition.
+
+\textbf{Cost (RQ3).} The midterm system used \callsBase\ LLM calls per request on average (invalid inputs cost none). MECO used \callsCtrl\ calls with a reliable model and \callsSloppy\ with a sloppy model (about 6--7 per valid request, since each specialist agent is still a call), with a mean of \meanRounds\ revisions per request under combined faults; mean latency on the simulated provider is well under one millisecond and is not informative for a real API.
+
+\subsection{Comparison with the Midterm}
+\begin{itemize}\itemsep0pt
+\item Architecture: one call $\rightarrow$ coordinator, nine LLM agent roles, tools, and a revision loop that routes each issue to its owner.
+\item Safety: model-only triage $\rightarrow$ rule-based floor that the model cannot lower.
+\item Reliability: no retry $\rightarrow$ retries, timeout, circuit breaker, deterministic fallback.
+\item Inputs: empty check $\rightarrow$ typed validation, injection screen, size and rate limits.
+\item Observability: none $\rightarrow$ per-request trace, run metadata, sanitized logs, metrics endpoint.
+\item Actions: none $\rightarrow$ doctor search, availability lookup and booking with conflict handling.
+\end{itemize}
+
+\subsection{Live Gemini Results}
+\ifdefined\havelive
+Table~\ref{tab:live} reports the same cases against the live Gemini API (one repeat, no injected faults).
+\begin{table}[t]\centering\caption{Live Gemini results.}\label{tab:live}\small\tblLive\end{table}
+\else
+The harness for the live study is included (\texttt{npm run eval:live}), but live results were not available when this PDF was compiled, so no claim about real-model behavior is made. Re-running the harness with a Gemini API key regenerates this section automatically.
+\fi
+
+\section{Case Study: Example Runs}\label{sec:case}
+The listing shows a simulated-model trace (seed 3) for ``The side of my abdomen hurts'' with a sloppy model. Triage returns malformed JSON and falls back to rule-based urgency. The three specialists run in parallel; the verifier then reports four issues owned by three different agents. Revision 1 goes to the Assessor, Self-Care and Follow-up agents; Follow-up fails again and falls back; revision 2 goes only to the Follow-up agent; the verifier passes, the critic approves, and the Matcher retrieves a urologist and slots. A second trace in the repository (\texttt{results/sample-traces.json}) shows a total API outage: retries, keyword-extraction intake, rule-based triage and a knowledge-base assessment, after which doctors are still returned.
+\begin{figure*}[t]\lstinputlisting{generated/trace.txt}\caption{Trace excerpt: revision loop with handoffs, tool calls, critique and stop.}\end{figure*}
+
+\section{Discussion and Limitations}\label{sec:disc}
+\textbf{Simulated model.} The fault-injection study uses a simulated LLM whose failure modes we chose. It shows that the architecture tolerates those failures; it does not predict how often the real Gemini model fails in these ways.
+\textbf{Circularity.} The red-flag rules and the evaluation cases were written by the same authors, and the knowledge base was adjusted while developing, so SER and SPA are optimistic. An independent set of vignettes is needed.
+\textbf{Medical scope.} The knowledge base has 38 conditions and has not been clinically reviewed. MECO provides information, is not a diagnostic device, and always points to 911 for emergencies. Doctors, ratings and appointment times are fictional; booking is held in memory and is not a real scheduling system.
+\textbf{Rule coverage.} Regex rules cannot cover every phrasing of an emergency; the verifier checks form, not medical truth.
+\textbf{Cost and latency.} Extra calls increase cost and, with a real API, latency; the 20 s deadline bounds the worst case.
+\textbf{Privacy.} Patient text is sent to the model provider; logs avoid raw text, but deployments handling real patient data would need consent, retention and legal review.
+
+\section{Conclusion and Future Work}\label{sec:concl}
+MECO replaces a single model call with cooperating agents, tools, a bounded revision loop and explicit recovery rules, and records every handoff. In the simulated fault-injection study, MECO achieved composite scores of 1.00 across all four tested conditions, compared with midterm baselines ranging from 0.35 to 0.84. The estimated composite error-rate reductions were at least 115.2x, 380.0x, 281.4x and 466.0x, respectively. These results demonstrate resilience within the tested simulations, not clinical accuracy or guaranteed real-world performance. Future work: run the live study with repeated trials, add an independent clinical-vignette test set reviewed by clinicians, replace the fictional directory with a real provider data source, add human-in-the-loop review for high-urgency outputs, and measure user comprehension of the shorter, calmer replies.
+
+\section*{AI-Use Disclosure}
+This project used Claude (Anthropic) to draft the source code, tests, evaluation harness and a first draft of this manuscript, and uses Google Gemini at runtime for the LLM agents. The author(s) remain responsible for verifying the content; the evaluation numbers in this paper were produced by running the included scripts, and the compiled PDF is regenerated from the stored results.
+
+\begin{thebibliography}{9}\small
+\bibitem{yao2023} S. Yao, J. Zhao, D. Yu, N. Du, I. Shafran, K. Narasimhan, and Y. Cao, ``ReAct: Synergizing reasoning and acting in language models,'' in \emph{Proc. ICLR}, 2023.
+\bibitem{shinn2023} N. Shinn, F. Cassano, A. Gopinath, K. Narasimhan, and S. Yao, ``Reflexion: Language agents with verbal reinforcement learning,'' in \emph{Proc. NeurIPS}, 2023.
+\bibitem{madaan2023} A. Madaan \emph{et al.}, ``Self-Refine: Iterative refinement with self-feedback,'' in \emph{Proc. NeurIPS}, 2023.
+\bibitem{wu2023} Q. Wu \emph{et al.}, ``AutoGen: Enabling next-gen LLM applications via multi-agent conversation,'' arXiv:2308.08155, 2023.
+\bibitem{chains2026} W. Villalobos, Y. Kumar, J. Marchena, J. J. Li, and D. Kruger, ``Collaborative Human-AI ageNt Swarm for conducting scientific research,'' in \emph{Proc. ICDS 2026}, Venice, Italy, May 2026, pp. 8--15. [Online]. Available: \url{https://www.thinkmind.org/library/ICDS/ICDS_2026/icds_2026_1_30_10034.html}
+\bibitem{semigran2015} H. L. Semigran, J. A. Linder, C. Gidengil, and A. Mehrotra, ``Evaluation of symptom checkers for self diagnosis and triage: Audit study,'' \emph{BMJ}, vol. 351, p. h3480, 2015.
+\bibitem{gemini} Google, ``Gemini API documentation,'' ai.google.dev. [Online]. Available: \url{https://ai.google.dev/gemini-api/docs}. Accessed: Dec. 12, 2026.
+\end{thebibliography}
+\end{document}
+
+
+

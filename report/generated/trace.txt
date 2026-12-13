@@ -1,0 +1,32 @@
++  0ms handoff     Coordinator            Coordinator -> SafetyTool: scan for red flags
++  0ms tool_call   SafetyTool             redFlagScan
++  1ms tool_result SafetyTool             no red flags
++  1ms handoff     Coordinator            Coordinator -> IntakeAgent
++  1ms llm_call    IntakeAgent            intake call ok (1 attempt)
++  1ms handoff     Coordinator            Coordinator -> KnowledgeTool: retrieve candidate conditions
++  1ms tool_call   KnowledgeTool          kbCandidates(rare=false, exclude=0)
++  1ms tool_result KnowledgeTool          4 candidates: Kidney stone (nephrolithiasis); Appendicitis; Abdominal~
++  1ms handoff     Coordinator            Coordinator -> TriageAgent
++  1ms recovery    TriageAgent            triage failed (bad_json); using rule-based urgency
++  1ms handoff     Coordinator            Coordinator -> AssessorAgent, SelfCareAgent, FollowUpAgent (parallel)
++  1ms llm_call    AssessorAgent          assessor call ok (1 attempt)
++  1ms llm_call    SelfCareAgent          selfcare call ok (1 attempt)
++  1ms llm_call    FollowUpAgent          question call ok (1 attempt)
++  1ms critique    VerifierTool           4 issue(s): conditions_count, tips_count, question_long, ungrounded
++  1ms revision    Coordinator            revision 1/3 -> assessor, selfcare, question: give 3-4 conditions; co~
++  1ms llm_call    AssessorAgent(revise)  assessor call ok (1 attempt)
++  1ms llm_call    SelfCareAgent(revise)  selfcare call ok (1 attempt)
++  1ms recovery    FollowUpAgent(revise)  follow-up failed (bad_json); using standard question
++  1ms critique    VerifierTool           1 issue(s): question_long
++  1ms revision    Coordinator            revision 2/3 -> question: question must be under 20 words
++  2ms llm_call    FollowUpAgent(revise)  question call ok (1 attempt)
++  2ms critique    VerifierTool           verifier passed
++  2ms handoff     Coordinator            Coordinator -> SafetyCritic
++  2ms llm_call    SafetyCritic           critic call ok (1 attempt)
++  2ms critique    SafetyCritic           approved
++  2ms stop        Coordinator            stop: approved
++  2ms handoff     Coordinator            Coordinator -> MatcherAgent
++  2ms tool_call   MatcherAgent           searchDoctors specialty=urology
++  2ms tool_result MatcherAgent           searchDoctors specialty=urology ok
++  2ms tool_call   MatcherAgent           getAvailability d16
++  2ms tool_result MatcherAgent           getAvailability d16 ok

@@ -1,0 +1,100 @@
+=== orchestrator.test.js ===
+✔ normal task: dry skin -> dermatology, approved first pass, doctors with slots, full trace (9.198035ms)
+✔ normal task: second opinion returns rare, non-repeated conditions (2.561194ms)
+✔ safety: emergencies always escalate, even when the LLM under-triages (30 seeds) (36.701806ms)
+✔ revision loop: sloppy LLM triggers revisions, loop terminates, output always valid (60 seeds) (64.816166ms)
+✔ loop termination: a stubborn LLM hits max_rounds, then deterministic repair yields a valid answer (2.216051ms)
+✔ loop termination: LLM call budget (0.784359ms)
+✔ loop termination: deadline (0.792872ms)
+✔ API failure: retries with backoff, then deterministic fallback; user still gets an answer and doctors (17.634539ms)
+✔ API failure: transient faults are recovered by retries without degrading (23.381625ms)
+✔ API failure: circuit breaker opens and stops hammering the provider (4.413545ms)
+✔ malformed JSON from the LLM: one re-ask, then fallback (1.137837ms)
+✔ tool failure: matcher retries, falls back, and flags degraded without losing the assessment (1.105018ms)
+✔ invalid input path: non-medical message is redirected after one cheap LLM call (0.782219ms)
+✔ API failure: a hung provider is cut off by the timeout and recovered via fallback (230.40762ms)
+✔ team: a normal request involves all specialist agents and ranks the doctors (1.142687ms)
+✔ team: emergencies skip the optional agents and still escalate (2.358716ms)
+✔ team: triage cannot lower the safety floor (under-triaging model) (0.768071ms)
+✔ team: revisions are routed to the agent that owns the problem (self-care doses) (1.578861ms)
+✔ team: DoctorRankAgent output with an unknown doctor id is rejected and rating order is kept (0.971973ms)
+✔ ExplainerAgent: explains a known condition, falls back on failure, rejects unknown conditions (6.294509ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 464.788291
+
+=== server.test.js ===
+✔ GET /api/health (49.826667ms)
+✔ GET / serves the site and unknown files 404; path traversal blocked (17.194505ms)
+✔ POST /api/chat: normal task returns assessment, doctors, trace and meta (37.975641ms)
+✔ POST /api/chat: invalid inputs get structured 4xx errors (37.879762ms)
+✔ POST /api/book: success, conflict, bad name (34.235879ms)
+✔ logs are sanitized: no raw email or phone number is stored (9.385626ms)
+✔ POST /api/explain: valid, unknown condition, bad input (12.349394ms)
+✔ rate limiting returns 429 after the per-minute limit (64.880042ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 341.483713
+
+=== tools.test.js ===
+✔ red flags: emergencies (2.66843ms)
+✔ red flags: urgent (0.206792ms)
+✔ red flags: none for mild complaints (0.089189ms)
+✔ kbCandidates ranks dermatology first for dry skin (0.260862ms)
+✔ kbCandidates second opinion prefers rare conditions and honors exclusions (0.430817ms)
+✔ searchDoctors filters by specialty and sorts by rating (0.213929ms)
+✔ searchDoctors rejects an unknown specialty (0.423567ms)
+✔ availability returns slots; unknown doctor is a 404 (0.469508ms)
+✔ booking succeeds once, second booking of the same slot conflicts (409) (1.122031ms)
+✔ booking validates names and slots (0.453031ms)
+✔ tool failure injection raises a retryable 503 (0.195254ms)
+✔ verifier flags long replies, doses, low urgency, ungrounded conditions (1.661735ms)
+✔ enforce repairs an invalid draft into a valid one (0.458119ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76.34884
+
+=== validate.test.js ===
+✔ rejects: null body (0.928356ms)
+✔ rejects: array body (0.130442ms)
+✔ rejects: missing message (0.066528ms)
+✔ rejects: numeric message (1.242219ms)
+✔ rejects: null message (0.081246ms)
+✔ rejects: empty message (0.126573ms)
+✔ rejects: whitespace only (0.155419ms)
+✔ rejects: over 1000 chars (0.062034ms)
+✔ rejects: symbols only (0.437381ms)
+✔ rejects: emoji only (0.31097ms)
+✔ rejects: digits only (0.326129ms)
+✔ rejects: prompt injection (0.232091ms)
+✔ rejects: bad mode (0.144137ms)
+✔ rejects: history not array (0.044078ms)
+✔ rejects: history too long (0.04132ms)
+✔ rejects: bad location (0.060552ms)
+✔ rejects: bad exclude (0.080229ms)
+✔ accepts a normal message and normalizes whitespace/control chars (0.101898ms)
+✔ accepts exactly 1000 characters (0.150687ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 72.605793
+

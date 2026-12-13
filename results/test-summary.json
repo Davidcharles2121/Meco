@@ -1,0 +1,22 @@
+{
+  "orchestrator.test.js": {
+    "tests": 20,
+    "pass": 20,
+    "fail": 0
+  },
+  "server.test.js": {
+    "tests": 8,
+    "pass": 8,
+    "fail": 0
+  },
+  "tools.test.js": {
+    "tests": 13,
+    "pass": 13,
+    "fail": 0
+  },
+  "validate.test.js": {
+    "tests": 19,
+    "pass": 19,
+    "fail": 0
+  }
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MECO — symptom assessment assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="w"><a class="logo" href="#"><span class="mk">M</span>MECO</a><nav><a href="#assess">Symptom assessment</a><a href="#doctors">Find a doctor</a></nav></div></header>
+<section class="hero"><div class="w">
+  <p class="eye">MECO — symptom assessment assistant</p>
+  <h1>Not sure what’s wrong? Get answers, then book the right doctor.</h1>
+  <form class="sb" id="sf">
+    <label>Symptoms<input id="hq" placeholder="e.g. my skin is dry and itchy" autocomplete="off" required></label>
+    <label>Location<input id="loc" placeholder="City or ZIP" autocomplete="postal-code"></label>
+    <button class="btn y">Find care</button>
+  </form>
+  <div class="try">Popular: <button data-q="My skin is dry and flaky">Dry skin</button><button data-q="I’ve had a headache for three days">Headache</button><button data-q="Sore throat and mild fever">Sore throat</button><button data-q="The side of my abdomen hurts">Side pain</button></div>
+</div></section>
+<main class="w grid">
+  <section class="panel" id="assess" aria-label="MECO assistant">
+    <div class="ph"><b>MECO assistant</b><span>Several AI agents work together on each answer. Information only, not a diagnosis. In an emergency call 911 (988 for crisis support).</span></div>
+    <div id="log"><div class="m ai">Hi, I’m MECO. Tell me what you’re feeling, where, and for how long, and I’ll explain what it could be and who to see.</div></div>
+    <form class="cf" id="cf"><input id="q" placeholder="Describe your symptoms…" aria-label="Describe your symptoms" autocomplete="off" maxlength="1000"><button class="btn y">Send</button></form>
+  </section>
+  <section id="doctors" aria-label="Doctors">
+    <div class="dh"><div><h2>Doctors near <span id="where">you</span></h2><p id="shown">Sample listings. Pick a time to book.</p><p><a id="map" target="_blank" rel="noopener" href="#">Search real doctors on Google Maps</a></p></div>
+    <select id="spf" aria-label="Specialty"></select></div>
+    <div id="dl"></div>
+  </section>
+</main>
+<div class="md" id="md" hidden><div class="mc" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><p id="ms"></p><input id="mn" placeholder="Your full name" autocomplete="name" maxlength="80"><div class="acts"><button class="btn" id="mx" type="button">Cancel</button><button class="btn y" id="mb" type="button">Confirm booking</button></div></div></div>
+<script src="app.js"></script>
+</body>
+</html>

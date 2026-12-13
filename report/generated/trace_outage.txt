@@ -1,0 +1,37 @@
++  0ms handoff     Coordinator            Coordinator -> SafetyTool: scan for red flags
++  0ms tool_call   SafetyTool             redFlagScan
++  0ms tool_result SafetyTool             no red flags
++  0ms handoff     Coordinator            Coordinator -> IntakeAgent
++  0ms recovery    IntakeAgent            retry 1/2 after timeout
++  0ms recovery    IntakeAgent            retry 2/2 after http_503
++  0ms recovery    IntakeAgent            intake failed (timeout); using keyword extraction
++  0ms handoff     Coordinator            Coordinator -> KnowledgeTool: retrieve candidate conditions
++  0ms tool_call   KnowledgeTool          kbCandidates(rare=false, exclude=0)
++  0ms tool_result KnowledgeTool          3 candidates: Xerosis (dry skin); Ichthyosis vulgaris; Sjogren syndro~
++  0ms handoff     Coordinator            Coordinator -> TriageAgent
++  0ms recovery    TriageAgent            retry 1/2 after http_503
++  0ms recovery    TriageAgent            retry 2/2 after http_503
++  0ms recovery    TriageAgent            triage failed (http_503); using rule-based urgency
++  0ms handoff     Coordinator            Coordinator -> AssessorAgent, SelfCareAgent, FollowUpAgent (parallel)
++  0ms recovery    AssessorAgent          retry 1/2 after http_503
++  0ms recovery    SelfCareAgent          retry 1/2 after timeout
++  0ms recovery    FollowUpAgent          retry 1/2 after timeout
++  0ms recovery    AssessorAgent          retry 2/2 after http_503
++  0ms recovery    SelfCareAgent          retry 2/2 after timeout
++  1ms recovery    FollowUpAgent          retry 2/2 after http_503
++  1ms recovery    AssessorAgent          circuit breaker opened for 20000 ms
++  1ms recovery    SelfCareAgent          self-care failed (timeout); using knowledge-base tips
++  1ms recovery    FollowUpAgent          follow-up failed (http_503); using standard question
++  1ms recovery    Coordinator            assessor unavailable (http_503); switching to deterministic fallback
++  1ms recovery    Coordinator            using deterministic knowledge-base assessment
++  1ms stop        Coordinator            stop: assessor_failed
++  1ms handoff     Coordinator            Coordinator -> MatcherAgent
++  1ms tool_call   MatcherAgent           searchDoctors specialty=dermatology
++  1ms tool_result MatcherAgent           searchDoctors specialty=dermatology ok
++  1ms tool_call   MatcherAgent           getAvailability d03
++  1ms tool_result MatcherAgent           getAvailability d03 ok
++  1ms tool_call   MatcherAgent           getAvailability d04
++  1ms tool_result MatcherAgent           getAvailability d04 ok
++  1ms handoff     Coordinator            Coordinator -> DoctorRankAgent
++  1ms recovery    DoctorRankAgent        circuit breaker open, skipping LLM call
++  1ms recovery    DoctorRankAgent        ranking failed (circuit_open); using rating order

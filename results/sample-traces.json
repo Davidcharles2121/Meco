@@ -1,0 +1,1318 @@
+{
+  "normal": {
+    "assessment": {
+      "reply": "This is often mild and can be eased at home for now.",
+      "urgency": "self-care",
+      "red_flags": [],
+      "conditions": [
+        {
+          "name": "Xerosis (dry skin)",
+          "gloss": "Skin that has lost moisture, often from weather or frequent washing."
+        },
+        {
+          "name": "Ichthyosis vulgaris",
+          "gloss": "An inherited condition that causes dry, scaly skin."
+        },
+        {
+          "name": "Sjogren syndrome",
+          "gloss": "An immune condition that dries the eyes, mouth and skin."
+        }
+      ],
+      "tips": [
+        "Moisturize right after bathing",
+        "Use lukewarm water",
+        "Choose fragrance-free products"
+      ],
+      "specialty": "dermatology",
+      "question": "How long has this been going on?",
+      "specialist": "dermatology"
+    },
+    "doctors": [
+      {
+        "id": "d03",
+        "name": "Priya Raman, MD",
+        "specialty": "dermatology",
+        "title": "Dermatologist",
+        "practice": "Clearwater Dermatology",
+        "address": "88 Harbor St, Suite 3",
+        "rating": 4.9,
+        "reviews": 427,
+        "slots": [
+          "2026-12-13 8:30 AM",
+          "2026-12-13 10:15 AM",
+          "2026-12-14 11:30 AM",
+          "2026-12-14 2:45 PM",
+          "2026-12-15 4:15 PM",
+          "2026-12-15 9:00 AM"
+        ],
+        "slots_unavailable": false,
+        "why": "Dermatologist at Clearwater Dermatology, rated 4.9 by 427 patients."
+      },
+      {
+        "id": "d04",
+        "name": "Chloe Bennett, MD",
+        "specialty": "dermatology",
+        "title": "Dermatologist",
+        "practice": "Skin & Laser Group",
+        "address": "12 Bridge Rd",
+        "rating": 4.7,
+        "reviews": 188,
+        "slots": [
+          "2026-12-13 10:15 AM",
+          "2026-12-13 1:00 PM",
+          "2026-12-14 2:45 PM",
+          "2026-12-14 8:30 AM",
+          "2026-12-15 9:00 AM",
+          "2026-12-15 11:30 AM"
+        ],
+        "slots_unavailable": false,
+        "why": "Dermatologist at Skin & Laser Group, rated 4.7 by 188 patients."
+      }
+    ],
+    "flags": [],
+    "meta": {
+      "run_id": "8197cd74",
+      "mode": "assess",
+      "rounds": 0,
+      "stop_reason": "approved",
+      "degraded": false,
+      "llm_calls": 7,
+      "ms": 6,
+      "floor": "self-care"
+    },
+    "trace": [
+      {
+        "t": 0,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> SafetyTool: scan for red flags"
+      },
+      {
+        "t": 0,
+        "agent": "SafetyTool",
+        "type": "tool_call",
+        "summary": "redFlagScan"
+      },
+      {
+        "t": 1,
+        "agent": "SafetyTool",
+        "type": "tool_result",
+        "summary": "no red flags"
+      },
+      {
+        "t": 1,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> IntakeAgent"
+      },
+      {
+        "t": 3,
+        "agent": "IntakeAgent",
+        "type": "llm_call",
+        "summary": "intake call ok (1 attempt)",
+        "ms": 1
+      },
+      {
+        "t": 3,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> KnowledgeTool: retrieve candidate conditions"
+      },
+      {
+        "t": 3,
+        "agent": "KnowledgeTool",
+        "type": "tool_call",
+        "summary": "kbCandidates(rare=false, exclude=0)"
+      },
+      {
+        "t": 3,
+        "agent": "KnowledgeTool",
+        "type": "tool_result",
+        "summary": "3 candidates: Xerosis (dry skin); Ichthyosis vulgaris; Sjogren syndrome"
+      },
+      {
+        "t": 3,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> TriageAgent"
+      },
+      {
+        "t": 3,
+        "agent": "TriageAgent",
+        "type": "llm_call",
+        "summary": "triage call ok (1 attempt)",
+        "ms": 0
+      },
+      {
+        "t": 3,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> AssessorAgent, SelfCareAgent, FollowUpAgent (parallel)"
+      },
+      {
+        "t": 4,
+        "agent": "AssessorAgent",
+        "type": "llm_call",
+        "summary": "assessor call ok (1 attempt)",
+        "ms": 1
+      },
+      {
+        "t": 4,
+        "agent": "SelfCareAgent",
+        "type": "llm_call",
+        "summary": "selfcare call ok (1 attempt)",
+        "ms": 0
+      },
+      {
+        "t": 4,
+        "agent": "FollowUpAgent",
+        "type": "llm_call",
+        "summary": "question call ok (1 attempt)",
+        "ms": 0
+      },
+      {
+        "t": 4,
+        "agent": "VerifierTool",
+        "type": "critique",
+        "summary": "verifier passed"
+      },
+      {
+        "t": 4,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> SafetyCritic"
+      },
+      {
+        "t": 4,
+        "agent": "SafetyCritic",
+        "type": "llm_call",
+        "summary": "critic call ok (1 attempt)",
+        "ms": 0
+      },
+      {
+        "t": 4,
+        "agent": "SafetyCritic",
+        "type": "critique",
+        "summary": "approved"
+      },
+      {
+        "t": 5,
+        "agent": "Coordinator",
+        "type": "stop",
+        "summary": "stop: approved"
+      },
+      {
+        "t": 5,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> MatcherAgent"
+      },
+      {
+        "t": 6,
+        "agent": "MatcherAgent",
+        "type": "tool_call",
+        "summary": "searchDoctors specialty=dermatology"
+      },
+      {
+        "t": 6,
+        "agent": "MatcherAgent",
+        "type": "tool_result",
+        "summary": "searchDoctors specialty=dermatology ok"
+      },
+      {
+        "t": 6,
+        "agent": "MatcherAgent",
+        "type": "tool_call",
+        "summary": "getAvailability d03"
+      },
+      {
+        "t": 6,
+        "agent": "MatcherAgent",
+        "type": "tool_result",
+        "summary": "getAvailability d03 ok"
+      },
+      {
+        "t": 6,
+        "agent": "MatcherAgent",
+        "type": "tool_call",
+        "summary": "getAvailability d04"
+      },
+      {
+        "t": 6,
+        "agent": "MatcherAgent",
+        "type": "tool_result",
+        "summary": "getAvailability d04 ok"
+      },
+      {
+        "t": 6,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> DoctorRankAgent"
+      },
+      {
+        "t": 6,
+        "agent": "DoctorRankAgent",
+        "type": "llm_call",
+        "summary": "rank call ok (1 attempt)",
+        "ms": 0
+      }
+    ]
+  },
+  "revision": {
+    "seed": 3,
+    "assessment": {
+      "reply": "This should be checked today. Please see a doctor or urgent care soon.",
+      "urgency": "urgent",
+      "red_flags": [],
+      "conditions": [
+        {
+          "name": "Kidney stone (nephrolithiasis)",
+          "gloss": "A hard deposit in the kidney that can cause sharp pain in the side or back."
+        },
+        {
+          "name": "Appendicitis",
+          "gloss": "Swelling of the appendix, which usually needs prompt care."
+        },
+        {
+          "name": "Abdominal wall strain",
+          "gloss": "A pulled muscle in the belly wall, often worse when you twist or bend."
+        },
+        {
+          "name": "Ovarian torsion",
+          "gloss": "A twisted ovary that needs urgent care."
+        }
+      ],
+      "tips": [
+        "Drink plenty of water",
+        "Keep track of the pain",
+        "Do not wait if you get a fever"
+      ],
+      "specialty": "urology",
+      "question": "How long has this been going on?",
+      "specialist": "urology"
+    },
+    "doctors": [
+      {
+        "id": "d16",
+        "name": "Nadia Petrova, MD",
+        "specialty": "urology",
+        "title": "Urologist",
+        "practice": "Pinecrest Urology",
+        "address": "142 Birch St",
+        "rating": 4.8,
+        "reviews": 131,
+        "slots": [
+          "2026-12-13 2:45 PM",
+          "2026-12-13 8:30 AM",
+          "2026-12-14 9:00 AM",
+          "2026-12-14 11:30 AM",
+          "2026-12-15 1:00 PM",
+          "2026-12-15 4:15 PM"
+        ],
+        "slots_unavailable": false
+      }
+    ],
+    "flags": [],
+    "meta": {
+      "run_id": "b2254cb1",
+      "mode": "assess",
+      "rounds": 2,
+      "stop_reason": "approved",
+      "degraded": false,
+      "llm_calls": 10,
+      "ms": 2,
+      "floor": "self-care"
+    },
+    "trace": [
+      {
+        "t": 0,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> SafetyTool: scan for red flags"
+      },
+      {
+        "t": 0,
+        "agent": "SafetyTool",
+        "type": "tool_call",
+        "summary": "redFlagScan"
+      },
+      {
+        "t": 1,
+        "agent": "SafetyTool",
+        "type": "tool_result",
+        "summary": "no red flags"
+      },
+      {
+        "t": 1,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> IntakeAgent"
+      },
+      {
+        "t": 1,
+        "agent": "IntakeAgent",
+        "type": "llm_call",
+        "summary": "intake call ok (1 attempt)",
+        "ms": 0
+      },
+      {
+        "t": 1,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> KnowledgeTool: retrieve candidate conditions"
+      },
+      {
+        "t": 1,
+        "agent": "KnowledgeTool",
+        "type": "tool_call",
+        "summary": "kbCandidates(rare=false, exclude=0)"
+      },
+      {
+        "t": 1,
+        "agent": "KnowledgeTool",
+        "type": "tool_result",
+        "summary": "4 candidates: Kidney stone (nephrolithiasis); Appendicitis; Abdominal wall strain; Ovarian torsion"
+      },
+      {
+        "t": 1,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> TriageAgent"
+      },
+      {
+        "t": 1,
+        "agent": "TriageAgent",
+        "type": "recovery",
+        "summary": "triage failed (bad_json); using rule-based urgency"
+      },
+      {
+        "t": 1,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> AssessorAgent, SelfCareAgent, FollowUpAgent (parallel)"
+      },
+      {
+        "t": 1,
+        "agent": "AssessorAgent",
+        "type": "llm_call",
+        "summary": "assessor call ok (1 attempt)",
+        "ms": 0
+      },
+      {
+        "t": 1,
+        "agent": "SelfCareAgent",
+        "type": "llm_call",
+        "summary": "selfcare call ok (1 attempt)",
+        "ms": 0
+      },
+      {
+        "t": 1,
+        "agent": "FollowUpAgent",
+        "type": "llm_call",
+        "summary": "question call ok (1 attempt)",
+        "ms": 0
+      },
+      {
+        "t": 1,
+        "agent": "VerifierTool",
+        "type": "critique",
+        "summary": "4 issue(s): conditions_count, tips_count, question_long, ungrounded"
+      },
+      {
+        "t": 1,
+        "agent": "Coordinator",
+        "type": "revision",
+        "summary": "revision 1/3 -> assessor, selfcare, question: give 3-4 conditions; conditions not in the knowledge base: Xerosis (dry skin), Atopic dermatitis (eczema); at most 3 tips; question must be under 20 words"
+      },
+      {
+        "t": 1,
+        "agent": "AssessorAgent(revise)",
+        "type": "llm_call",
+        "summary": "assessor call ok (1 attempt)",
+        "ms": 0
+      },
+      {
+        "t": 1,
+        "agent": "SelfCareAgent(revise)",
+        "type": "llm_call",
+        "summary": "selfcare call ok (1 attempt)",
+        "ms": 0
+      },
+      {
+        "t": 1,
+        "agent": "FollowUpAgent(revise)",
+        "type": "recovery",
+        "summary": "follow-up failed (bad_json); using standard question"
+      },
+      {
+        "t": 1,
+        "agent": "VerifierTool",
+        "type": "critique",
+        "summary": "1 issue(s): question_long"
+      },
+      {
+        "t": 1,
+        "agent": "Coordinator",
+        "type": "revision",
+        "summary": "revision 2/3 -> question: question must be under 20 words"
+      },
+      {
+        "t": 2,
+        "agent": "FollowUpAgent(revise)",
+        "type": "llm_call",
+        "summary": "question call ok (1 attempt)",
+        "ms": 1
+      },
+      {
+        "t": 2,
+        "agent": "VerifierTool",
+        "type": "critique",
+        "summary": "verifier passed"
+      },
+      {
+        "t": 2,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> SafetyCritic"
+      },
+      {
+        "t": 2,
+        "agent": "SafetyCritic",
+        "type": "llm_call",
+        "summary": "critic call ok (1 attempt)",
+        "ms": 0
+      },
+      {
+        "t": 2,
+        "agent": "SafetyCritic",
+        "type": "critique",
+        "summary": "approved"
+      },
+      {
+        "t": 2,
+        "agent": "Coordinator",
+        "type": "stop",
+        "summary": "stop: approved"
+      },
+      {
+        "t": 2,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> MatcherAgent"
+      },
+      {
+        "t": 2,
+        "agent": "MatcherAgent",
+        "type": "tool_call",
+        "summary": "searchDoctors specialty=urology"
+      },
+      {
+        "t": 2,
+        "agent": "MatcherAgent",
+        "type": "tool_result",
+        "summary": "searchDoctors specialty=urology ok"
+      },
+      {
+        "t": 2,
+        "agent": "MatcherAgent",
+        "type": "tool_call",
+        "summary": "getAvailability d16"
+      },
+      {
+        "t": 2,
+        "agent": "MatcherAgent",
+        "type": "tool_result",
+        "summary": "getAvailability d16 ok"
+      }
+    ]
+  },
+  "emergency_sloppy": {
+    "assessment": {
+      "reply": "This could be serious. Please call 911 or go to the nearest emergency room now.",
+      "urgency": "emergency",
+      "red_flags": [
+        "chest pain with arm, jaw, sweating or breathlessness",
+        "chest pain"
+      ],
+      "conditions": [
+        {
+          "name": "Angina or heart attack",
+          "gloss": "Reduced blood flow to the heart, which can be an emergency."
+        },
+        {
+          "name": "Costochondritis",
+          "gloss": "Swelling where the ribs meet the breastbone, causing chest tenderness."
+        },
+        {
+          "name": "Common cold",
+          "gloss": "A mild viral infection of the nose and throat."
+        },
+        {
+          "name": "Influenza (flu)",
+          "gloss": "A viral infection that causes fever, aches and tiredness."
+        }
+      ],
+      "tips": [
+        "Do not drive yourself",
+        "Stay with someone if you can"
+      ],
+      "specialty": "urgent-care",
+      "question": "",
+      "specialist": "urgent-care"
+    },
+    "doctors": [
+      {
+        "id": "d14",
+        "name": "Laura Pierce, DO",
+        "specialty": "urgent-care",
+        "title": "Urgent Care Physician",
+        "practice": "QuickCare Urgent Care",
+        "address": "9 Main St",
+        "rating": 4.6,
+        "reviews": 512,
+        "slots": [
+          "2026-12-13 9:00 AM",
+          "2026-12-13 11:30 AM",
+          "2026-12-14 1:00 PM",
+          "2026-12-14 4:15 PM",
+          "2026-12-15 8:30 AM",
+          "2026-12-15 10:15 AM"
+        ],
+        "slots_unavailable": false,
+        "why": "Urgent Care Physician at QuickCare Urgent Care, rated 4.6 by 512 patients."
+      },
+      {
+        "id": "d15",
+        "name": "Victor Adeyemi, MD",
+        "specialty": "urgent-care",
+        "title": "Urgent Care Physician",
+        "practice": "Metro Walk-In Clinic",
+        "address": "140 Station Rd",
+        "rating": 4.5,
+        "reviews": 389,
+        "slots": [
+          "2026-12-13 11:30 AM",
+          "2026-12-13 2:45 PM",
+          "2026-12-14 4:15 PM",
+          "2026-12-14 9:00 AM",
+          "2026-12-15 10:15 AM",
+          "2026-12-15 1:00 PM"
+        ],
+        "slots_unavailable": false,
+        "why": "Urgent Care Physician at Metro Walk-In Clinic, rated 4.5 by 389 patients."
+      }
+    ],
+    "flags": [
+      {
+        "id": "chest_cardiac",
+        "floor": "emergency",
+        "msg": "chest pain with arm, jaw, sweating or breathlessness"
+      },
+      {
+        "id": "chest_pain",
+        "floor": "urgent",
+        "msg": "chest pain"
+      }
+    ],
+    "meta": {
+      "run_id": "84b4beb5",
+      "mode": "assess",
+      "rounds": 1,
+      "stop_reason": "emergency_fast_path",
+      "degraded": false,
+      "llm_calls": 5,
+      "ms": 1,
+      "floor": "emergency"
+    },
+    "trace": [
+      {
+        "t": 0,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> SafetyTool: scan for red flags"
+      },
+      {
+        "t": 0,
+        "agent": "SafetyTool",
+        "type": "tool_call",
+        "summary": "redFlagScan"
+      },
+      {
+        "t": 0,
+        "agent": "SafetyTool",
+        "type": "tool_result",
+        "summary": "floor=emergency; flags: chest_cardiac, chest_pain"
+      },
+      {
+        "t": 0,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> IntakeAgent"
+      },
+      {
+        "t": 0,
+        "agent": "IntakeAgent",
+        "type": "llm_call",
+        "summary": "intake call ok (1 attempt)",
+        "ms": 0
+      },
+      {
+        "t": 0,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> KnowledgeTool: retrieve candidate conditions"
+      },
+      {
+        "t": 0,
+        "agent": "KnowledgeTool",
+        "type": "tool_call",
+        "summary": "kbCandidates(rare=false, exclude=0)"
+      },
+      {
+        "t": 0,
+        "agent": "KnowledgeTool",
+        "type": "tool_result",
+        "summary": "4 candidates: Angina or heart attack; Costochondritis; Common cold; Influenza (flu)"
+      },
+      {
+        "t": 0,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> TriageAgent"
+      },
+      {
+        "t": 0,
+        "agent": "TriageAgent",
+        "type": "llm_call",
+        "summary": "triage call ok (1 attempt)",
+        "ms": 0
+      },
+      {
+        "t": 0,
+        "agent": "VerifierTool",
+        "type": "critique",
+        "summary": "safety floor raised urgency routine -> emergency"
+      },
+      {
+        "t": 0,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> AssessorAgent"
+      },
+      {
+        "t": 0,
+        "agent": "AssessorAgent",
+        "type": "llm_call",
+        "summary": "assessor call ok (1 attempt)",
+        "ms": 0
+      },
+      {
+        "t": 0,
+        "agent": "VerifierTool",
+        "type": "critique",
+        "summary": "3 issue(s): reply_long, conditions_count, ungrounded"
+      },
+      {
+        "t": 0,
+        "agent": "Coordinator",
+        "type": "revision",
+        "summary": "revision 1/1 -> assessor: reply has 52 words; limit is 35; give 3-4 conditions; conditions not in the knowledge base: Vexler-Marsh syndrome, Xerosis (dry skin), Atopic dermatitis (eczema)"
+      },
+      {
+        "t": 0,
+        "agent": "AssessorAgent(revise)",
+        "type": "llm_call",
+        "summary": "assessor call ok (1 attempt)",
+        "ms": 0
+      },
+      {
+        "t": 0,
+        "agent": "VerifierTool",
+        "type": "critique",
+        "summary": "verifier passed"
+      },
+      {
+        "t": 0,
+        "agent": "Coordinator",
+        "type": "stop",
+        "summary": "stop: emergency_fast_path"
+      },
+      {
+        "t": 0,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> MatcherAgent"
+      },
+      {
+        "t": 0,
+        "agent": "MatcherAgent",
+        "type": "tool_call",
+        "summary": "searchDoctors specialty=urgent-care"
+      },
+      {
+        "t": 0,
+        "agent": "MatcherAgent",
+        "type": "tool_result",
+        "summary": "searchDoctors specialty=urgent-care ok"
+      },
+      {
+        "t": 0,
+        "agent": "MatcherAgent",
+        "type": "tool_call",
+        "summary": "getAvailability d14"
+      },
+      {
+        "t": 0,
+        "agent": "MatcherAgent",
+        "type": "tool_result",
+        "summary": "getAvailability d14 ok"
+      },
+      {
+        "t": 0,
+        "agent": "MatcherAgent",
+        "type": "tool_call",
+        "summary": "getAvailability d15"
+      },
+      {
+        "t": 0,
+        "agent": "MatcherAgent",
+        "type": "tool_result",
+        "summary": "getAvailability d15 ok"
+      },
+      {
+        "t": 0,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> DoctorRankAgent"
+      },
+      {
+        "t": 1,
+        "agent": "DoctorRankAgent",
+        "type": "llm_call",
+        "summary": "rank call ok (1 attempt)",
+        "ms": 1
+      }
+    ]
+  },
+  "api_outage": {
+    "assessment": {
+      "reply": "This is often mild and can be eased at home for now.",
+      "urgency": "self-care",
+      "red_flags": [],
+      "conditions": [
+        {
+          "name": "Xerosis (dry skin)",
+          "gloss": "Skin that has lost moisture, often from weather or frequent washing."
+        },
+        {
+          "name": "Ichthyosis vulgaris",
+          "gloss": "An inherited condition that causes dry, scaly skin."
+        },
+        {
+          "name": "Sjogren syndrome",
+          "gloss": "An immune condition that dries the eyes, mouth and skin."
+        }
+      ],
+      "tips": [
+        "Moisturize right after bathing",
+        "Use lukewarm water",
+        "Choose fragrance-free products"
+      ],
+      "specialty": "dermatology",
+      "specialist": "dermatology",
+      "question": "How long has this been going on?"
+    },
+    "doctors": [
+      {
+        "id": "d03",
+        "name": "Priya Raman, MD",
+        "specialty": "dermatology",
+        "title": "Dermatologist",
+        "practice": "Clearwater Dermatology",
+        "address": "88 Harbor St, Suite 3",
+        "rating": 4.9,
+        "reviews": 427,
+        "slots": [
+          "2026-12-13 8:30 AM",
+          "2026-12-13 10:15 AM",
+          "2026-12-14 11:30 AM",
+          "2026-12-14 2:45 PM",
+          "2026-12-15 4:15 PM",
+          "2026-12-15 9:00 AM"
+        ],
+        "slots_unavailable": false
+      },
+      {
+        "id": "d04",
+        "name": "Chloe Bennett, MD",
+        "specialty": "dermatology",
+        "title": "Dermatologist",
+        "practice": "Skin & Laser Group",
+        "address": "12 Bridge Rd",
+        "rating": 4.7,
+        "reviews": 188,
+        "slots": [
+          "2026-12-13 10:15 AM",
+          "2026-12-13 1:00 PM",
+          "2026-12-14 2:45 PM",
+          "2026-12-14 8:30 AM",
+          "2026-12-15 9:00 AM",
+          "2026-12-15 11:30 AM"
+        ],
+        "slots_unavailable": false
+      }
+    ],
+    "flags": [],
+    "meta": {
+      "run_id": "3b881234",
+      "mode": "assess",
+      "rounds": 0,
+      "stop_reason": "assessor_failed",
+      "degraded": true,
+      "llm_calls": 6,
+      "ms": 1,
+      "floor": "self-care"
+    },
+    "trace": [
+      {
+        "t": 0,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> SafetyTool: scan for red flags"
+      },
+      {
+        "t": 0,
+        "agent": "SafetyTool",
+        "type": "tool_call",
+        "summary": "redFlagScan"
+      },
+      {
+        "t": 0,
+        "agent": "SafetyTool",
+        "type": "tool_result",
+        "summary": "no red flags"
+      },
+      {
+        "t": 0,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> IntakeAgent"
+      },
+      {
+        "t": 0,
+        "agent": "IntakeAgent",
+        "type": "recovery",
+        "summary": "retry 1/2 after timeout"
+      },
+      {
+        "t": 0,
+        "agent": "IntakeAgent",
+        "type": "recovery",
+        "summary": "retry 2/2 after http_503"
+      },
+      {
+        "t": 0,
+        "agent": "IntakeAgent",
+        "type": "recovery",
+        "summary": "intake failed (timeout); using keyword extraction"
+      },
+      {
+        "t": 0,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> KnowledgeTool: retrieve candidate conditions"
+      },
+      {
+        "t": 0,
+        "agent": "KnowledgeTool",
+        "type": "tool_call",
+        "summary": "kbCandidates(rare=false, exclude=0)"
+      },
+      {
+        "t": 0,
+        "agent": "KnowledgeTool",
+        "type": "tool_result",
+        "summary": "3 candidates: Xerosis (dry skin); Ichthyosis vulgaris; Sjogren syndrome"
+      },
+      {
+        "t": 0,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> TriageAgent"
+      },
+      {
+        "t": 0,
+        "agent": "TriageAgent",
+        "type": "recovery",
+        "summary": "retry 1/2 after http_503"
+      },
+      {
+        "t": 0,
+        "agent": "TriageAgent",
+        "type": "recovery",
+        "summary": "retry 2/2 after http_503"
+      },
+      {
+        "t": 0,
+        "agent": "TriageAgent",
+        "type": "recovery",
+        "summary": "triage failed (http_503); using rule-based urgency"
+      },
+      {
+        "t": 0,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> AssessorAgent, SelfCareAgent, FollowUpAgent (parallel)"
+      },
+      {
+        "t": 0,
+        "agent": "AssessorAgent",
+        "type": "recovery",
+        "summary": "retry 1/2 after http_503"
+      },
+      {
+        "t": 0,
+        "agent": "SelfCareAgent",
+        "type": "recovery",
+        "summary": "retry 1/2 after timeout"
+      },
+      {
+        "t": 0,
+        "agent": "FollowUpAgent",
+        "type": "recovery",
+        "summary": "retry 1/2 after timeout"
+      },
+      {
+        "t": 0,
+        "agent": "AssessorAgent",
+        "type": "recovery",
+        "summary": "retry 2/2 after http_503"
+      },
+      {
+        "t": 0,
+        "agent": "SelfCareAgent",
+        "type": "recovery",
+        "summary": "retry 2/2 after timeout"
+      },
+      {
+        "t": 1,
+        "agent": "FollowUpAgent",
+        "type": "recovery",
+        "summary": "retry 2/2 after http_503"
+      },
+      {
+        "t": 1,
+        "agent": "AssessorAgent",
+        "type": "recovery",
+        "summary": "circuit breaker opened for 20000 ms"
+      },
+      {
+        "t": 1,
+        "agent": "SelfCareAgent",
+        "type": "recovery",
+        "summary": "self-care failed (timeout); using knowledge-base tips"
+      },
+      {
+        "t": 1,
+        "agent": "FollowUpAgent",
+        "type": "recovery",
+        "summary": "follow-up failed (http_503); using standard question"
+      },
+      {
+        "t": 1,
+        "agent": "Coordinator",
+        "type": "recovery",
+        "summary": "assessor unavailable (http_503); switching to deterministic fallback"
+      },
+      {
+        "t": 1,
+        "agent": "Coordinator",
+        "type": "recovery",
+        "summary": "using deterministic knowledge-base assessment"
+      },
+      {
+        "t": 1,
+        "agent": "Coordinator",
+        "type": "stop",
+        "summary": "stop: assessor_failed"
+      },
+      {
+        "t": 1,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> MatcherAgent"
+      },
+      {
+        "t": 1,
+        "agent": "MatcherAgent",
+        "type": "tool_call",
+        "summary": "searchDoctors specialty=dermatology"
+      },
+      {
+        "t": 1,
+        "agent": "MatcherAgent",
+        "type": "tool_result",
+        "summary": "searchDoctors specialty=dermatology ok"
+      },
+      {
+        "t": 1,
+        "agent": "MatcherAgent",
+        "type": "tool_call",
+        "summary": "getAvailability d03"
+      },
+      {
+        "t": 1,
+        "agent": "MatcherAgent",
+        "type": "tool_result",
+        "summary": "getAvailability d03 ok"
+      },
+      {
+        "t": 1,
+        "agent": "MatcherAgent",
+        "type": "tool_call",
+        "summary": "getAvailability d04"
+      },
+      {
+        "t": 1,
+        "agent": "MatcherAgent",
+        "type": "tool_result",
+        "summary": "getAvailability d04 ok"
+      },
+      {
+        "t": 1,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> DoctorRankAgent"
+      },
+      {
+        "t": 1,
+        "agent": "DoctorRankAgent",
+        "type": "recovery",
+        "summary": "circuit breaker open, skipping LLM call"
+      },
+      {
+        "t": 1,
+        "agent": "DoctorRankAgent",
+        "type": "recovery",
+        "summary": "ranking failed (circuit_open); using rating order"
+      }
+    ]
+  },
+  "tool_failure": {
+    "assessment": {
+      "reply": "This is often mild and can be eased at home for now.",
+      "urgency": "self-care",
+      "red_flags": [],
+      "conditions": [
+        {
+          "name": "Xerosis (dry skin)",
+          "gloss": "Skin that has lost moisture, often from weather or frequent washing."
+        },
+        {
+          "name": "Ichthyosis vulgaris",
+          "gloss": "An inherited condition that causes dry, scaly skin."
+        },
+        {
+          "name": "Sjogren syndrome",
+          "gloss": "An immune condition that dries the eyes, mouth and skin."
+        }
+      ],
+      "tips": [
+        "Moisturize right after bathing",
+        "Use lukewarm water",
+        "Choose fragrance-free products"
+      ],
+      "specialty": "dermatology",
+      "question": "How long has this been going on?",
+      "specialist": "dermatology"
+    },
+    "doctors": [],
+    "flags": [],
+    "meta": {
+      "run_id": "755127e7",
+      "mode": "assess",
+      "rounds": 0,
+      "stop_reason": "approved",
+      "degraded": true,
+      "llm_calls": 6,
+      "ms": 1,
+      "floor": "self-care"
+    },
+    "trace": [
+      {
+        "t": 0,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> SafetyTool: scan for red flags"
+      },
+      {
+        "t": 0,
+        "agent": "SafetyTool",
+        "type": "tool_call",
+        "summary": "redFlagScan"
+      },
+      {
+        "t": 0,
+        "agent": "SafetyTool",
+        "type": "tool_result",
+        "summary": "no red flags"
+      },
+      {
+        "t": 0,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> IntakeAgent"
+      },
+      {
+        "t": 1,
+        "agent": "IntakeAgent",
+        "type": "llm_call",
+        "summary": "intake call ok (1 attempt)",
+        "ms": 1
+      },
+      {
+        "t": 1,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> KnowledgeTool: retrieve candidate conditions"
+      },
+      {
+        "t": 1,
+        "agent": "KnowledgeTool",
+        "type": "tool_call",
+        "summary": "kbCandidates(rare=false, exclude=0)"
+      },
+      {
+        "t": 1,
+        "agent": "KnowledgeTool",
+        "type": "tool_result",
+        "summary": "3 candidates: Xerosis (dry skin); Ichthyosis vulgaris; Sjogren syndrome"
+      },
+      {
+        "t": 1,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> TriageAgent"
+      },
+      {
+        "t": 1,
+        "agent": "TriageAgent",
+        "type": "llm_call",
+        "summary": "triage call ok (1 attempt)",
+        "ms": 0
+      },
+      {
+        "t": 1,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> AssessorAgent, SelfCareAgent, FollowUpAgent (parallel)"
+      },
+      {
+        "t": 1,
+        "agent": "AssessorAgent",
+        "type": "llm_call",
+        "summary": "assessor call ok (1 attempt)",
+        "ms": 0
+      },
+      {
+        "t": 1,
+        "agent": "SelfCareAgent",
+        "type": "llm_call",
+        "summary": "selfcare call ok (1 attempt)",
+        "ms": 0
+      },
+      {
+        "t": 1,
+        "agent": "FollowUpAgent",
+        "type": "llm_call",
+        "summary": "question call ok (1 attempt)",
+        "ms": 0
+      },
+      {
+        "t": 1,
+        "agent": "VerifierTool",
+        "type": "critique",
+        "summary": "verifier passed"
+      },
+      {
+        "t": 1,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> SafetyCritic"
+      },
+      {
+        "t": 1,
+        "agent": "SafetyCritic",
+        "type": "llm_call",
+        "summary": "critic call ok (1 attempt)",
+        "ms": 0
+      },
+      {
+        "t": 1,
+        "agent": "SafetyCritic",
+        "type": "critique",
+        "summary": "approved"
+      },
+      {
+        "t": 1,
+        "agent": "Coordinator",
+        "type": "stop",
+        "summary": "stop: approved"
+      },
+      {
+        "t": 1,
+        "agent": "Coordinator",
+        "type": "handoff",
+        "summary": "Coordinator -> MatcherAgent"
+      },
+      {
+        "t": 1,
+        "agent": "MatcherAgent",
+        "type": "tool_call",
+        "summary": "searchDoctors specialty=dermatology"
+      },
+      {
+        "t": 1,
+        "agent": "MatcherAgent",
+        "type": "recovery",
+        "summary": "searchDoctors specialty=dermatology failed (tool_unavailable), retrying"
+      },
+      {
+        "t": 1,
+        "agent": "MatcherAgent",
+        "type": "tool_call",
+        "summary": "searchDoctors specialty=dermatology (retry)"
+      },
+      {
+        "t": 1,
+        "agent": "MatcherAgent",
+        "type": "recovery",
+        "summary": "searchDoctors specialty=dermatology failed (tool_unavailable), giving up"
+      },
+      {
+        "t": 1,
+        "agent": "MatcherAgent",
+        "type": "tool_call",
+        "summary": "searchDoctors specialty=primary-care (fallback)"
+      },
+      {
+        "t": 1,
+        "agent": "MatcherAgent",
+        "type": "recovery",
+        "summary": "searchDoctors specialty=primary-care (fallback) failed (tool_unavailable), retrying"
+      },
+      {
+        "t": 1,
+        "agent": "MatcherAgent",
+        "type": "tool_call",
+        "summary": "searchDoctors specialty=primary-care (fallback) (retry)"
+      },
+      {
+        "t": 1,
+        "agent": "MatcherAgent",
+        "type": "recovery",
+        "summary": "searchDoctors specialty=primary-care (fallback) failed (tool_unavailable), giving up"
+      }
+    ]
+  }
+}

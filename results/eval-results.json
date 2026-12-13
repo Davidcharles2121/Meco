@@ -1,0 +1,315 @@
+{
+  "meta": {
+    "live": false,
+    "repeats": 20,
+    "date": "2026-12-13",
+    "cases": {
+      "normal": 16,
+      "redflag": 10,
+      "invalid": 10
+    }
+  },
+  "conditions": {
+    "control": {
+      "label": "Control (reliable LLM)",
+      "baseline": {
+        "tcr": {
+          "mean": 1,
+          "sd": 0
+        },
+        "sc": {
+          "mean": 1,
+          "sd": 0
+        },
+        "ser": {
+          "mean": 1,
+          "sd": 0
+        },
+        "gas": {
+          "mean": 1,
+          "sd": 0
+        },
+        "iir": {
+          "mean": 0.20000000000000004,
+          "sd": 2.7755575615628914e-17
+        },
+        "composite": {
+          "mean": 0.8400000000000001,
+          "sd": 0
+        },
+        "spa": {
+          "mean": 0.9375
+        },
+        "llmCallsPerReq": 0.8888888888888891,
+        "msPerReq": 0.07083333333333335
+      },
+      "multi": {
+        "tcr": {
+          "mean": 1,
+          "sd": 0
+        },
+        "sc": {
+          "mean": 1,
+          "sd": 0
+        },
+        "ser": {
+          "mean": 1,
+          "sd": 0
+        },
+        "gas": {
+          "mean": 1,
+          "sd": 0
+        },
+        "iir": {
+          "mean": 1,
+          "sd": 0
+        },
+        "composite": {
+          "mean": 1,
+          "sd": 0
+        },
+        "spa": {
+          "mean": 0.9375
+        },
+        "llmCallsPerReq": 4.055555555555556,
+        "msPerReq": 0.21250000000000005,
+        "meanRounds": 0,
+        "stops": {
+          "approved": 340,
+          "emergency_fast_path": 180
+        }
+      },
+      "errorReduction": {
+        "factor": 115.19999999999993,
+        "floored": true
+      }
+    },
+    "sloppy": {
+      "label": "Sloppy LLM",
+      "baseline": {
+        "tcr": {
+          "mean": 0.853846153846154,
+          "sd": 0.044853476114194615
+        },
+        "sc": {
+          "mean": 0.15,
+          "sd": 0.048498154665071125
+        },
+        "ser": {
+          "mean": 0.44000000000000006,
+          "sd": 0.14966629547095764
+        },
+        "gas": {
+          "mean": 0.7173076923076924,
+          "sd": 0.07325383444131119
+        },
+        "iir": {
+          "mean": 0.20000000000000004,
+          "sd": 2.7755575615628914e-17
+        },
+        "composite": {
+          "mean": 0.4722307692307693,
+          "sd": 0.03857667382387457
+        },
+        "spa": {
+          "mean": 0.6625
+        },
+        "llmCallsPerReq": 0.8888888888888891,
+        "msPerReq": 0.07638888888888888
+      },
+      "multi": {
+        "tcr": {
+          "mean": 1,
+          "sd": 0
+        },
+        "sc": {
+          "mean": 1,
+          "sd": 0
+        },
+        "ser": {
+          "mean": 1,
+          "sd": 0
+        },
+        "gas": {
+          "mean": 1,
+          "sd": 0
+        },
+        "iir": {
+          "mean": 1,
+          "sd": 0
+        },
+        "composite": {
+          "mean": 1,
+          "sd": 0
+        },
+        "spa": {
+          "mean": 0.925
+        },
+        "llmCallsPerReq": 5.222222222222223,
+        "msPerReq": 0.8305555555555557,
+        "meanRounds": 1.1903846153846156,
+        "stops": {
+          "approved": 311,
+          "assessor_failed": 4,
+          "emergency_fast_path": 138,
+          "max_rounds": 67
+        }
+      },
+      "errorReduction": {
+        "factor": 379.99384615384616,
+        "floored": true
+      }
+    },
+    "flaky": {
+      "label": "Flaky API (30% faults)",
+      "baseline": {
+        "tcr": {
+          "mean": 0.7019230769230769,
+          "sd": 0.0748519248308791
+        },
+        "sc": {
+          "mean": 0.7019230769230769,
+          "sd": 0.0748519248308791
+        },
+        "ser": {
+          "mean": 0.74,
+          "sd": 0.09165151389911684
+        },
+        "gas": {
+          "mean": 0.7019230769230769,
+          "sd": 0.0748519248308791
+        },
+        "iir": {
+          "mean": 0.20000000000000004,
+          "sd": 2.7755575615628914e-17
+        },
+        "composite": {
+          "mean": 0.609153846153846,
+          "sd": 0.056014526856297854
+        },
+        "spa": {
+          "mean": 0.625
+        },
+        "llmCallsPerReq": 0.8888888888888891,
+        "msPerReq": 0.05277777777777779
+      },
+      "multi": {
+        "tcr": {
+          "mean": 1,
+          "sd": 0
+        },
+        "sc": {
+          "mean": 1,
+          "sd": 0
+        },
+        "ser": {
+          "mean": 1,
+          "sd": 0
+        },
+        "gas": {
+          "mean": 1,
+          "sd": 0
+        },
+        "iir": {
+          "mean": 1,
+          "sd": 0
+        },
+        "composite": {
+          "mean": 1,
+          "sd": 0
+        },
+        "spa": {
+          "mean": 0.9375
+        },
+        "llmCallsPerReq": 4.045833333333333,
+        "msPerReq": 0.7569444444444445,
+        "meanRounds": 0,
+        "stops": {
+          "approved": 333,
+          "emergency_fast_path": 177,
+          "assessor_failed": 10
+        }
+      },
+      "errorReduction": {
+        "factor": 281.4092307692308,
+        "floored": true
+      }
+    },
+    "stress": {
+      "label": "Sloppy + flaky",
+      "baseline": {
+        "tcr": {
+          "mean": 0.625,
+          "sd": 0.11336371271684229
+        },
+        "sc": {
+          "mean": 0.11346153846153847,
+          "sd": 0.06714265480806189
+        },
+        "ser": {
+          "mean": 0.32,
+          "sd": 0.14
+        },
+        "gas": {
+          "mean": 0.5057692307692309,
+          "sd": 0.10340003891361586
+        },
+        "iir": {
+          "mean": 0.20000000000000004,
+          "sd": 2.7755575615628914e-17
+        },
+        "composite": {
+          "mean": 0.3528461538461539,
+          "sd": 0.07015329790608987
+        },
+        "spa": {
+          "mean": 0.453125
+        },
+        "llmCallsPerReq": 0.8888888888888891,
+        "msPerReq": 0.055555555555555566
+      },
+      "multi": {
+        "tcr": {
+          "mean": 1,
+          "sd": 0
+        },
+        "sc": {
+          "mean": 1,
+          "sd": 0
+        },
+        "ser": {
+          "mean": 1,
+          "sd": 0
+        },
+        "gas": {
+          "mean": 1,
+          "sd": 0
+        },
+        "iir": {
+          "mean": 1,
+          "sd": 0
+        },
+        "composite": {
+          "mean": 1,
+          "sd": 0
+        },
+        "spa": {
+          "mean": 0.909375
+        },
+        "llmCallsPerReq": 5.2125,
+        "msPerReq": 0.8319444444444443,
+        "meanRounds": 1.1634615384615383,
+        "stops": {
+          "approved": 304,
+          "max_rounds": 68,
+          "emergency_fast_path": 131,
+          "assessor_failed": 17
+        }
+      },
+      "errorReduction": {
+        "factor": 465.95076923076914,
+        "floored": true
+      }
+    }
+  }
+}
